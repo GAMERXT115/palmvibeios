@@ -14,13 +14,13 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
-          java-version: '21'
+          java-version: '21' # Using stable Java 21 to avoid compatibility bugs
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.47.7'
+          flutter-version: '3.47.7' # Match your local Flutter version
 
       - name: Build Android Release APK
         run: |
