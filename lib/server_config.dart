@@ -148,7 +148,7 @@ class _Fb {
       _session(await _call('signInWithPassword', {'email': email, 'password': password, 'returnSecureToken': true}), email);
 
   static Future<_FbSession> withGoogle() async {
-    final gUser = await GoogleSignIn().signIn();
+    final gUser = await GoogleSignIn(clientId: 'https://googleusercontent.com', scopes: ['email', 'profile']).signIn();
     if (gUser == null) throw _AuthError('Google sign-in was cancelled.');
     final gAuth = await gUser.authentication;
     final cred = fb_auth.GoogleAuthProvider.credential(accessToken: gAuth.accessToken, idToken: gAuth.idToken);

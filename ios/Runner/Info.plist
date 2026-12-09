@@ -91,5 +91,7 @@
 	<false/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>GIDClientID</key>
+	<string>https://googleusercontent.com</string>
 </dict>
 </plist>

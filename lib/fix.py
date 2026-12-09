@@ -4,37 +4,54 @@ import re
 LIB_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(LIB_DIR)
 
-# 1. Fix pubspec.yaml
-pubspec_path = os.path.join(ROOT_DIR, "pubspec.yaml")
-with open(pubspec_path, "r", encoding="utf-8") as f:
-    pubspec = f.read()
+IOS_CLIENT_ID = "https://googleusercontent.com"
+REVERSED_ID = "com.googleusercontent.apps.384915080709-i7cfop74ipg56lrpi92o64ne0u7bp6n3"
 
-pubspec = re.sub(r"google_sign_in:\s*\^?[^\s\n]+", "google_sign_in: 6.1.6", pubspec)
-if "google_sign_in_ios:" not in pubspec:
-    pubspec = pubspec.replace("google_sign_in: 6.1.6", "google_sign_in: 6.1.6\n  google_sign_in_ios: 5.7.1")
+# 1. Add GIDClientID & CFBundleURLTypes to ios/Runner/Info.plist
+plist_path = os.path.join(ROOT_DIR, "ios", "Runner", "Info.plist")
+if os.path.exists(plist_path):
+    with open(plist_path, "r", encoding="utf-8") as f:
+        plist = f.read()
 
-if "enable-swift-package-manager:" not in pubspec:
-    pubspec = pubspec.replace(
-        "flutter:\n  uses-material-design: true",
-        "flutter:\n  config:\n    enable-swift-package-manager: false\n  uses-material-design: true",
-        1,
-    )
-
-with open(pubspec_path, "w", encoding="utf-8") as f:
-    f.write(pubspec)
-print("Updated pubspec.yaml!")
-
-# 2. Force-disable SwiftPM in .github/workflows/ios.yml
-ios_wf = os.path.join(ROOT_DIR, ".github", "workflows", "ios.yml")
-if os.path.exists(ios_wf):
-    with open(ios_wf, "r", encoding="utf-8") as f:
-        wf = f.read()
-    if "--no-enable-swift-package-manager" not in wf and "flutter build ios" in wf:
-        wf = wf.replace(
-            "flutter build ios",
-            "flutter config --no-enable-swift-package-manager\n          flutter build ios",
+    if "<key>GIDClientID</key>" not in plist:
+        plist = plist.replace(
+            "</dict>\n</plist>",
+            f"\t<key>GIDClientID</key>\n\t<string>{IOS_CLIENT_ID}</string>\n</dict>\n</plist>",
             1,
         )
-        with open(ios_wf, "w", encoding="utf-8") as f:
-            f.write(wf)
-        print("Added --no-enable-swift-package-manager to ios.yml!")
+        print("Added GIDClientID to Info.plist!")
+
+    if REVERSED_ID not in plist:
+        url_block = f"""\t<key>CFBundleURLTypes</key>
+\t<array>
+\t\t<dict>
+\t\t\t<key>CFBundleTypeRole</key>
+\t\t\t<string>Editor</string>
+\t\t\t<key>CFBundleURLSchemes</key>
+\t\t\t<array>
+\t\t\t\t<string>{REVERSED_ID}</string>
+\t\t\t</array>
+\t\t</dict>
+\t</array>
+</dict>\n</plist>"""
+        plist = plist.replace("</dict>\n</plist>", url_block, 1)
+        print("Added CFBundleURLTypes to Info.plist!")
+
+    with open(plist_path, "w", encoding="utf-8") as f:
+        f.write(plist)
+
+# 2. Pass clientId explicitly in lib/server_config.dart so iOS never crashes
+sc_path = os.path.join(LIB_DIR, "server_config.dart")
+if os.path.exists(sc_path):
+    with open(sc_path, "r", encoding="utf-8") as f:
+        sc = f.read()
+
+    new_sc = re.sub(
+        r"GoogleSignIn\s*\(\s*\)",
+        f"GoogleSignIn(clientId: '{IOS_CLIENT_ID}', scopes: ['email', 'profile'])",
+        sc,
+    )
+    if new_sc != sc:
+        with open(sc_path, "w", encoding="utf-8") as f:
+            f.write(new_sc)
+        print("Updated GoogleSignIn() with explicit iOS clientId in server_config.dart!")
