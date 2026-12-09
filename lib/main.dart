@@ -8,7 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'splash_screen.dart';
-import 'login.dart';
+import 'server_config.dart';
 import 'video_player.dart';
 import 'download_manager.dart';
 import 'package:firebase_database/firebase_database.dart';

@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
-import 'login.dart';
+import 'server_config.dart';
 import 'dart:async';
 import 'home_carousel.dart';
 import 'home_tvshows.dart'; 
