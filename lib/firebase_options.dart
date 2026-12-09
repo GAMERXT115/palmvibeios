@@ -4,23 +4,10 @@ import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
 
-/// Default [FirebaseOptions] for use with your Firebase apps.
-///
-/// Example:
-/// ```dart
-/// import 'firebase_options.dart';
-/// // ...
-/// await Firebase.initializeApp(
-///   options: DefaultFirebaseOptions.currentPlatform,
-/// );
-/// ```
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return windows;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -28,15 +15,9 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -48,6 +29,17 @@ class DefaultFirebaseOptions {
         );
     }
   }
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyC4oyhSemEuvn4XMZU8PxaOYXwLsLwwgMQ',
+    appId: '1:384915080709:web:834ff11a500737817b3e6c',
+    messagingSenderId: '384915080709',
+    projectId: 'palmvibe-59ae2',
+    authDomain: 'https://firebaseapp.com',
+    databaseURL: 'https://palmvibe-59ae2-default-rtdb.europe-west1.firebasedatabase.app',
+    storageBucket: 'palmvibe-59ae2.firebasestorage.app',
+    measurementId: 'G-MXKPE2T4PF',
+  );
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyD1faYpeQGl9XaIIsl2y_it4RcU_4UtzXA',
