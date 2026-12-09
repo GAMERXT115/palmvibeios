@@ -6,7 +6,6 @@ import 'dart:ui' as ui;
 
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:firebase_auth/firebase_auth.dart' as fb_auth;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -95,7 +94,7 @@ class _FbSession {
 }
 
 class _Fb {
-  static const _host = 'https://googleapis.com';
+  static const _host = 'https://identitytoolkit.googleapis.com/v1/accounts';
   static String get _key => Firebase.app().options.apiKey;
 
   static Future<Map<String, dynamic>> _call(
@@ -186,19 +185,22 @@ class _Fb {
         scopes: ['email', 'profile']).signIn();
     if (gUser == null) throw _AuthError('Google sign-in was cancelled.');
     final gAuth = await gUser.authentication;
-    final cred = fb_auth.GoogleAuthProvider.credential(
-        accessToken: gAuth.accessToken, idToken: gAuth.idToken);
-    final user =
-        (await fb_auth.FirebaseAuth.instance.signInWithCredential(cred)).user;
-    final idToken = await user?.getIdToken();
-    if (idToken == null || idToken.isEmpty)
+    final googleIdToken = gAuth.idToken;
+    if (googleIdToken == null || googleIdToken.isEmpty)
       throw _AuthError('Google sign-in failed.');
-    return _session({
-      'idToken': idToken,
-      'email': user?.email ?? gUser.email,
-      'displayName': user?.displayName ?? gUser.displayName ?? '',
-      'photoUrl': user?.photoURL ?? gUser.photoUrl ?? '',
-    }, gUser.email);
+    // Uses the Firebase REST API (same as email sign-in) to avoid the firebase_auth plugin's PigeonUserDetails cast bug.
+    final json = await _call('signInWithIdp', {
+      'requestUri': 'http://localhost',
+      'postBody':
+          'id_token=${Uri.encodeQueryComponent(googleIdToken)}&providerId=google.com',
+      'returnSecureToken': true,
+      'returnIdpCredential': true,
+    });
+    if ('${json['idToken'] ?? ''}'.isEmpty)
+      throw _AuthError('Google sign-in failed.');
+    json['displayName'] = '${json['displayName'] ?? gUser.displayName ?? ''}';
+    json['photoUrl'] = '${json['photoUrl'] ?? gUser.photoUrl ?? ''}';
+    return _session(json, gUser.email);
   }
 
   static Future<void> sendPasswordReset(String email) =>
@@ -314,7 +316,8 @@ class _ServerConfigScreenState extends State<ServerConfigScreen> {
     setState(() => _status = 'Finding Palm Vibe server...');
     try {
       final res = await http
-          .get(Uri.parse('https://firebasedatabase.app'))
+          .get(Uri.parse(
+              'https://palmvibe-59ae2-default-rtdb.europe-west1.firebasedatabase.app/serverInfo.json'))
           .timeout(const Duration(seconds: 5));
       if (res.statusCode == 200 && res.body != 'null') {
         final d = json.decode(res.body);
