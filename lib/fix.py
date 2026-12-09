@@ -4,53 +4,118 @@ import re
 LIB_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(LIB_DIR)
 
-IOS_CLIENT_ID = "https://googleusercontent.com"
-REVERSED_ID = "com.googleusercontent.apps.384915080709-i7cfop74ipg56lrpi92o64ne0u7bp6n3"
-
-# 1. Ensure Info.plist has BOTH GIDClientID and CFBundleURLSchemes
+# 1. Write clean, valid ios/Runner/Info.plist
 plist_path = os.path.join(ROOT_DIR, "ios", "Runner", "Info.plist")
-with open(plist_path, "r", encoding="utf-8") as f:
-    plist = f.read()
-
-if "<key>GIDClientID</key>" not in plist:
-    plist = re.sub(
-        r"</dict>\s*</plist>\s*$",
-        f"\t<key>GIDClientID</key>\n\t<string>{IOS_CLIENT_ID}</string>\n</dict>\n</plist>\n",
-        plist,
-    )
-    print("Added GIDClientID to Info.plist!")
-
-if REVERSED_ID not in plist:
-    url_block = f"""\t<key>CFBundleURLTypes</key>
+clean_plist = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+<plist version="1.0">
+<dict>
+\t<key>CFBundleDevelopmentRegion</key>
+\t<string>$(DEVELOPMENT_LANGUAGE)</string>
+\t<key>CFBundleDisplayName</key>
+\t<string>Palm Vibe</string>
+\t<key>CFBundleExecutable</key>
+\t<string>$(EXECUTABLE_NAME)</string>
+\t<key>CFBundleIdentifier</key>
+\t<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+\t<key>CFBundleInfoDictionaryVersion</key>
+\t<string>6.0</string>
+\t<key>CFBundleName</key>
+\t<string>Palm Vibe</string>
+\t<key>CFBundlePackageType</key>
+\t<string>APPL</string>
+\t<key>CFBundleShortVersionString</key>
+\t<string>$(FLUTTER_BUILD_NAME)</string>
+\t<key>CFBundleSignature</key>
+\t<string>????</string>
+\t<key>CFBundleVersion</key>
+\t<string>$(FLUTTER_BUILD_NUMBER)</string>
+\t<key>LSRequiresIPhoneOS</key>
+\t<true/>
+\t<key>UILaunchStoryboardName</key>
+\t<string>LaunchScreen</string>
+\t<key>UIMainStoryboardFile</key>
+\t<string>Main</string>
+\t<key>UISupportedInterfaceOrientations</key>
+\t<array>
+\t\t<string>UIInterfaceOrientationPortrait</string>
+\t\t<string>UIInterfaceOrientationLandscapeLeft</string>
+\t\t<string>UIInterfaceOrientationLandscapeRight</string>
+\t</array>
+\t<key>UISupportedInterfaceOrientations~ipad</key>
+\t<array>
+\t\t<string>UIInterfaceOrientationPortrait</string>
+\t\t<string>UIInterfaceOrientationPortraitUpsideDown</string>
+\t\t<string>UIInterfaceOrientationLandscapeLeft</string>
+\t\t<string>UIInterfaceOrientationLandscapeRight</string>
+\t</array>
+\t<key>CADisableMinimumFrameDurationOnPhone</key>
+\t<true/>
+\t<key>UIApplicationSupportsIndirectInputEvents</key>
+\t<true/>
+\t<key>NSAppTransportSecurity</key>
+\t<dict>
+\t\t<key>NSAllowsArbitraryLoads</key>
+\t<true/>
+\t\t<key>NSAllowsLocalNetworking</key>
+\t<true/>
+\t</dict>
+\t<key>CFBundleURLTypes</key>
 \t<array>
 \t\t<dict>
 \t\t\t<key>CFBundleTypeRole</key>
 \t\t\t<string>Editor</string>
 \t\t\t<key>CFBundleURLSchemes</key>
 \t\t\t<array>
-\t\t\t\t<string>{REVERSED_ID}</string>
+\t\t\t\t<string>com.googleusercontent.apps.384915080709-i7cfop74ipg56lrpi92o64ne0u7bp6n3</string>
 \t\t\t</array>
 \t\t</dict>
 \t</array>
+\t<key>GIDClientID</key>
+\t<string>https://googleusercontent.com</string>
+\t<key>NSLocalNetworkUsageDescription</key>
+\t<string>Palm Vibe needs access to your local network to connect to the media server.</string>
+\t<key>NSBonjourServices</key>
+\t<array>
+\t\t<string>_http._tcp</string>
+\t</array>
+\t<key>UIFileSharingEnabled</key>
+\t<true/>
+\t<key>LSSupportsOpeningDocumentsInPlace</key>
+\t<true/>
+\t<key>UIBackgroundModes</key>
+\t<array>
+\t\t<string>fetch</string>
+\t\t<string>remote-notification</string>
+\t\t<string>audio</string>
+\t</array>
+\t<key>NSPhotoLibraryUsageDescription</key>
+\t<string>Palm Vibe needs access to your library to save media files.</string>
+\t<key>NSAppleMusicUsageDescription</key>
+\t<string>Palm Vibe needs access to play media in the background.</string>
+\t<key>NSFaceIDUsageDescription</key>
+\t<string>Palm Vibe needs access to Face ID for secure authentication.</string>
+\t<key>UIStatusBarHidden</key>
+\t<false/>
+\t<key>UIViewControllerBasedStatusBarAppearance</key>
+\t<false/>
+\t<key>ITSAppUsesNonExemptEncryption</key>
+\t<false/>
 </dict>
 </plist>
 """
-    plist = re.sub(r"</dict>\s*</plist>\s*$", url_block, plist)
-    print("Added CFBundleURLSchemes to Info.plist!")
-
 with open(plist_path, "w", encoding="utf-8") as f:
-    f.write(plist)
+    f.write(clean_plist)
+print("Fixed Info.plist (moved CFBundleURLTypes to root dict and fixed GIDClientID)!")
 
-# 2. Register GoogleService-Info.plist in ios/Runner.xcodeproj/project.pbxproj
+# 2. Ensure GoogleService-Info.plist is registered in Xcode project.pbxproj
 pbx_path = os.path.join(ROOT_DIR, "ios", "Runner.xcodeproj", "project.pbxproj")
 if os.path.exists(pbx_path):
     with open(pbx_path, "r", encoding="utf-8") as f:
         pbx = f.read()
-
     if "GoogleService-Info.plist" not in pbx:
         file_ref_id = "99A1B2C3D4E5F60718293A4B"
         build_file_id = "99A1B2C3D4E5F60718293A4C"
-
         pbx = pbx.replace(
             "/* Begin PBXBuildFile section */\n",
             f"/* Begin PBXBuildFile section */\n\t\t{build_file_id} /* GoogleService-Info.plist in Resources */ = {{isa = PBXBuildFile; fileRef = {file_ref_id} /* GoogleService-Info.plist */; }};\n",
@@ -75,22 +140,4 @@ if os.path.exists(pbx_path):
         )
         with open(pbx_path, "w", encoding="utf-8") as f:
             f.write(pbx)
-        print("Registered GoogleService-Info.plist in Xcode project.pbxproj!")
-    else:
-        print("GoogleService-Info.plist already in project.pbxproj.")
-
-# 3. Ensure server_config.dart passes clientId explicitly to GoogleSignIn
-sc_path = os.path.join(LIB_DIR, "server_config.dart")
-if os.path.exists(sc_path):
-    with open(sc_path, "r", encoding="utf-8") as f:
-        sc = f.read()
-
-    new_sc = re.sub(
-        r"GoogleSignIn\s*\(\s*\)",
-        f"GoogleSignIn(clientId: '{IOS_CLIENT_ID}', scopes: ['email', 'profile'])",
-        sc,
-    )
-    if new_sc != sc:
-        with open(sc_path, "w", encoding="utf-8") as f:
-            f.write(new_sc)
-        print("Updated GoogleSignIn() in server_config.dart!")
+        print("Registered GoogleService-Info.plist in project.pbxproj!")

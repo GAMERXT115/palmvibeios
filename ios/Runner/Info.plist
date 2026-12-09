@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
@@ -48,10 +48,11 @@
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
-		<true/>
+	<true/>
 		<key>NSAllowsLocalNetworking</key>
-		<true/>
-		<key>CFBundleURLTypes</key>
+	<true/>
+	</dict>
+	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleTypeRole</key>
@@ -62,7 +63,8 @@
 			</array>
 		</dict>
 	</array>
-</dict>
+	<key>GIDClientID</key>
+	<string>https://googleusercontent.com</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Palm Vibe needs access to your local network to connect to the media server.</string>
 	<key>NSBonjourServices</key>
@@ -91,7 +93,5 @@
 	<false/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>GIDClientID</key>
-	<string>https://googleusercontent.com</string>
 </dict>
 </plist>
