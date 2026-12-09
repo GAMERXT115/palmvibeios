@@ -1,78 +1,3 @@
-  shared_preferences_android 2.4.13 (2.5.5 available)
-  shared_preferences_foundation 2.5.4 (2.6.2 available)
-  shared_preferences_platform_interface 2.4.1 (2.4.2 available)
-  source_span 1.10.1 (1.10.2 available)
-  stack_trace 1.12.1 (1.12.2 available)
-  synchronized 3.4.0 (3.6.1+2 available)
-< test_api 0.7.11 (was 0.7.12) (0.7.16 available)
-< vector_math 2.2.0 (was 2.4.4) (2.4.4 available)
-  vm_service 15.0.0 (15.4.0 available)
-  volume_controller 3.4.4 (3.7.1 available)
-  wakelock_plus 1.1.4 (1.8.2 available)
-  wakelock_plus_platform_interface 1.3.0 (1.7.0 available)
-  web 1.1.1 (1.1.2 available)
-  win32 5.15.0 (6.4.0 available)
-  xml 6.6.1 (7.2.0 available)
-  yaml 3.1.3 (3.1.4 available)
-  youtube_player_flutter 9.1.3 (11.0.0 available)
-Changed 4 dependencies!
-74 packages have newer versions incompatible with dependency constraints.
-Try `flutter pub outdated` for more information.
-Package file_picker:linux references file_picker:linux as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: linux: default_package: file_picker` or add an inline implementation to file_picker via `platforms: linux:` `pluginClass` or `dartPluginClass`.
-Package file_picker:macos references file_picker:macos as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: macos: default_package: file_picker` or add an inline implementation to file_picker via `platforms: macos:` `pluginClass` or `dartPluginClass`.
-Package file_picker:windows references file_picker:windows as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: windows: default_package: file_picker` or add an inline implementation to file_picker via `platforms: windows:` `pluginClass` or `dartPluginClass`.
-Package file_picker:linux references file_picker:linux as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: linux: default_package: file_picker` or add an inline implementation to file_picker via `platforms: linux:` `pluginClass` or `dartPluginClass`.
-Package file_picker:macos references file_picker:macos as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: macos: default_package: file_picker` or add an inline implementation to file_picker via `platforms: macos:` `pluginClass` or `dartPluginClass`.
-Package file_picker:windows references file_picker:windows as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: windows: default_package: file_picker` or add an inline implementation to file_picker via `platforms: windows:` `pluginClass` or `dartPluginClass`.
-Package file_picker:linux references file_picker:linux as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: linux: default_package: file_picker` or add an inline implementation to file_picker via `platforms: linux:` `pluginClass` or `dartPluginClass`.
-Package file_picker:macos references file_picker:macos as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: macos: default_package: file_picker` or add an inline implementation to file_picker via `platforms: macos:` `pluginClass` or `dartPluginClass`.
-Package file_picker:windows references file_picker:windows as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: windows: default_package: file_picker` or add an inline implementation to file_picker via `platforms: windows:` `pluginClass` or `dartPluginClass`.
-Package file_picker:linux references file_picker:linux as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: linux: default_package: file_picker` or add an inline implementation to file_picker via `platforms: linux:` `pluginClass` or `dartPluginClass`.
-Package file_picker:macos references file_picker:macos as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: macos: default_package: file_picker` or add an inline implementation to file_picker via `platforms: macos:` `pluginClass` or `dartPluginClass`.
-Package file_picker:windows references file_picker:windows as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: windows: default_package: file_picker` or add an inline implementation to file_picker via `platforms: windows:` `pluginClass` or `dartPluginClass`.
-Package file_picker:linux references file_picker:linux as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: linux: default_package: file_picker` or add an inline implementation to file_picker via `platforms: linux:` `pluginClass` or `dartPluginClass`.
-Package file_picker:macos references file_picker:macos as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: macos: default_package: file_picker` or add an inline implementation to file_picker via `platforms: macos:` `pluginClass` or `dartPluginClass`.
-Package file_picker:windows references file_picker:windows as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: windows: default_package: file_picker` or add an inline implementation to file_picker via `platforms: windows:` `pluginClass` or `dartPluginClass`.
-Package file_picker:linux references file_picker:linux as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: linux: default_package: file_picker` or add an inline implementation to file_picker via `platforms: linux:` `pluginClass` or `dartPluginClass`.
-Package file_picker:macos references file_picker:macos as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: macos: default_package: file_picker` or add an inline implementation to file_picker via `platforms: macos:` `pluginClass` or `dartPluginClass`.
-Package file_picker:windows references file_picker:windows as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: windows: default_package: file_picker` or add an inline implementation to file_picker via `platforms: windows:` `pluginClass` or `dartPluginClass`.
-Package file_picker:linux references file_picker:linux as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: linux: default_package: file_picker` or add an inline implementation to file_picker via `platforms: linux:` `pluginClass` or `dartPluginClass`.
-Package file_picker:macos references file_picker:macos as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: macos: default_package: file_picker` or add an inline implementation to file_picker via `platforms: macos:` `pluginClass` or `dartPluginClass`.
-Package file_picker:windows references file_picker:windows as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: windows: default_package: file_picker` or add an inline implementation to file_picker via `platforms: windows:` `pluginClass` or `dartPluginClass`.
-Package file_picker:linux references file_picker:linux as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: linux: default_package: file_picker` or add an inline implementation to file_picker via `platforms: linux:` `pluginClass` or `dartPluginClass`.
-Package file_picker:macos references file_picker:macos as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: macos: default_package: file_picker` or add an inline implementation to file_picker via `platforms: macos:` `pluginClass` or `dartPluginClass`.
-Package file_picker:windows references file_picker:windows as the default plugin, but it does not provide an inline implementation.
-Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: windows: default_package: file_picker` or add an inline implementation to file_picker via `platforms: windows:` `pluginClass` or `dartPluginClass`.
-Warning: Building for device with codesigning disabled. You will have to manually codesign before deploying to device.
-Building com.ham-tech.palmvibeios for device (ios-release)...
-Updating minimum iOS deployment target to 13.0.
-Upgrading project.pbxproj
-Upgrading AppFrameworkInfo.plist
-Upgrading Podfile
-To ensure your app continues to launch on upcoming iOS versions, UIScene lifecycle support will soon be required. Please see https://flutter.dev/to/uiscene-migration for the migration guide.
 The following plugins do not support Swift Package Manager for ios:
   - file_picker
   - firebase_auth
@@ -91,7 +16,7 @@ Package file_picker:macos references file_picker:macos as the default plugin, bu
 Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: macos: default_package: file_picker` or add an inline implementation to file_picker via `platforms: macos:` `pluginClass` or `dartPluginClass`.
 Package file_picker:windows references file_picker:windows as the default plugin, but it does not provide an inline implementation.
 Ask the maintainers of file_picker to either avoid referencing a default implementation via `platforms: windows: default_package: file_picker` or add an inline implementation to file_picker via `platforms: windows:` `pluginClass` or `dartPluginClass`.
-Running pod install...                                             13.3s
+Running pod install...                                             13.0s
 CocoaPods' output:
 ↳
       Preparing
@@ -157,4 +82,4 @@ CocoaPods' output:
     Adding spec repo `trunk` with CDN `https://cdn.cocoapods.org/`
       CDN: trunk Relative path downloaded: CocoaPods-version.yml, save ETag: "6b18b223-38"
       CDN: trunk Relative path: CocoaPods-version.yml exists! Returning local because checking is only performed in repo update
-      CDN: trunk Relative path downloaded: all_pods_versions_1_6_1.txt, save ETag: W/"6b18b223-4d0"
+      CDN: trunk Relative path downloaded: all_pods_versions_1_6_1.txt, save ETag: W/"6b18afb8-4d0"
